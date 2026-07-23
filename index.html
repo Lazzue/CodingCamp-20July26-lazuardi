@@ -15,9 +15,14 @@
     <header class="header">
       <div class="header-inner">
         <h1 class="app-title">💰 Budget Visualizer</h1>
+        <div class="header-right">
+        <button class="btn-theme" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark/light mode">
+          <span class="theme-icon" id="themeIcon">🌙</span>
+        </button>
         <div class="balance-card">
           <span class="balance-label">Total Spent</span>
           <span class="balance-amount" id="totalBalance">Rp 0</span>
+        </div>
         </div>
       </div>
     </header>
@@ -57,10 +62,7 @@
             <div class="form-group">
               <label for="category">Category</label>
               <select id="category">
-                <option value="">— Select category —</option>
-                <option value="Food">🍔 Food</option>
-                <option value="Transport">🚗 Transport</option>
-                <option value="Fun">🎉 Fun</option>
+                <!-- options injected by JS -->
               </select>
               <span class="error-msg" id="categoryError">Please select a category.</span>
             </div>
@@ -69,12 +71,45 @@
           </form>
         </div>
 
+        <!-- Manage Categories -->
+        <div class="card">
+          <h2 class="card-title">Manage Categories</h2>
+
+          <form id="categoryForm" novalidate class="category-form">
+            <div class="category-form-row">
+              <input
+                type="text"
+                id="newCategoryName"
+                placeholder="Category name…"
+                autocomplete="off"
+                maxlength="32"
+              />
+              <label class="color-pick-label" title="Pick a color">
+                <input type="color" id="newCategoryColor" value="#10b981" />
+                <span class="color-pick-preview" id="colorPreview"></span>
+              </label>
+              <button type="submit" class="btn-cat-add" aria-label="Add category">+</button>
+            </div>
+            <span class="error-msg" id="catNameError">Please enter a category name.</span>
+          </form>
+
+          <ul class="category-tag-list" id="categoryTagList">
+            <!-- tags injected by JS -->
+          </ul>
+        </div>
+
         <!-- Transaction List -->
         <div class="card transaction-card">
           <div class="card-title-row">
             <h2 class="card-title">Transactions</h2>
             <button class="btn-clear" id="clearAll" title="Clear all transactions">Clear All</button>
           </div>
+
+          <!-- Sort / Filter bar -->
+          <div class="sort-bar" id="sortBar" role="group" aria-label="Sort transactions">
+            <!-- buttons injected by JS -->
+          </div>
+
           <div class="transaction-list-wrapper">
             <ul class="transaction-list" id="transactionList">
               <!-- items injected by JS -->
